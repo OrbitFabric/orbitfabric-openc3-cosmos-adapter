@@ -45,7 +45,7 @@ assert release["source_coordinate"] == {
     "publisher": "orbitfabric",
     "name": "openc3-cosmos",
 }
-assert release["release_version"] == "0.2.1"
+assert release["release_version"] == "0.2.2rc1"
 ProjectLockService().load("$lock")
 PY
 

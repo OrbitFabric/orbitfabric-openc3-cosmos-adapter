@@ -8,7 +8,8 @@ on:
 
 env:
   ORBITFABRIC_CORE_REPOSITORY: OrbitFabric/orbitfabric
-  ORBITFABRIC_CORE_REF: b4e1185de4931ff125be699dfe09f63ab3746015
+  ORBITFABRIC_CORE_WHEEL: "https://github.com/OrbitFabric/orbitfabric/releases/download/v1.4.0/orbitfabric-1.4.0-py3-none-any.whl#sha256=e7876e8e582431f38cac0a5ef9f0b8f48a8e5a378c8b6d35dead9d6381268670"
+  ORBITFABRIC_CORE_REF: 8037759580f251714b3d0ddd9b5ed7058e161d3c
 
 jobs:
   checks:
@@ -30,6 +31,7 @@ jobs:
           repository: ${{ env.ORBITFABRIC_CORE_REPOSITORY }}
           ref: ${{ env.ORBITFABRIC_CORE_REF }}
           path: _orbitfabric_core
+          sparse-checkout: examples/demo-3u/mission
 
       - uses: actions/setup-python@v5
         with:
@@ -99,6 +101,7 @@ jobs:
           repository: ${{ env.ORBITFABRIC_CORE_REPOSITORY }}
           ref: ${{ env.ORBITFABRIC_CORE_REF }}
           path: _orbitfabric_core
+          sparse-checkout: examples/demo-3u/mission
 
       - name: Checkout validated OpenC3 COSMOS target baseline
         uses: actions/checkout@v4
@@ -143,6 +146,7 @@ jobs:
           repository: ${{ env.ORBITFABRIC_CORE_REPOSITORY }}
           ref: ${{ env.ORBITFABRIC_CORE_REF }}
           path: _orbitfabric_core
+          sparse-checkout: examples/demo-3u/mission
 
       - uses: actions/setup-python@v5
         with:
@@ -152,7 +156,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install build
-          python -m pip install ./_orbitfabric_core
+          python -m pip install "$ORBITFABRIC_CORE_WHEEL"
 
       - name: Run installed lifecycle control
         run: bash .github/scripts/installed-lifecycle.sh
@@ -173,13 +177,6 @@ jobs:
       - name: Checkout adapter
         uses: actions/checkout@v4
 
-      - name: Checkout exact OrbitFabric Core baseline
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ env.ORBITFABRIC_CORE_REPOSITORY }}
-          ref: ${{ env.ORBITFABRIC_CORE_REF }}
-          path: _orbitfabric_core
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -188,7 +185,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install build
-          python -m pip install ./_orbitfabric_core
+          python -m pip install "$ORBITFABRIC_CORE_WHEEL"
 
       - name: Run consumer product example
         run: bash .github/scripts/product-example.sh
@@ -209,13 +206,6 @@ jobs:
       - name: Checkout adapter
         uses: actions/checkout@v4
 
-      - name: Checkout exact OrbitFabric Core baseline
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ env.ORBITFABRIC_CORE_REPOSITORY }}
-          ref: ${{ env.ORBITFABRIC_CORE_REF }}
-          path: _orbitfabric_core
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -224,7 +214,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install build
-          python -m pip install ./_orbitfabric_core
+          python -m pip install "$ORBITFABRIC_CORE_WHEEL"
 
       - name: Run provider-neutral release proof
         run: bash .github/scripts/release-proof.sh

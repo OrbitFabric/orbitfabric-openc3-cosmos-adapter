@@ -43,7 +43,7 @@ The `v0.2.1` tag is at source commit `b3120b5b1012d1dfdfcb14a6a4aba7716a41308e`.
 a91e15655a9dfc9ffd7a42d3e94dbbd24be580c6a2bd58b87904e2f985346a97
 ```
 
-The exact pinned OrbitFabric Core dependency for the adapter development and native conformance lane remains `b4e1185de4931ff125be699dfe09f63ab3746015`. Its transport switched from a Git URL to a commit-addressed HTTPS source archive, without changing the pin.
+The exact pinned OrbitFabric Core dependency for the published v0.2.1 lane was `b4e1185de4931ff125be699dfe09f63ab3746015`. Its transport switched from a Git URL to a commit-addressed HTTPS source archive, without changing the pin.
 
 GitHub-generated source archives are transport conveniences, not publisher-owned Adapter Release Descriptor membership.
 

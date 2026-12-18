@@ -49,6 +49,8 @@ This does not add a new OrbitFabric semantic capability and does not widen Integ
 
 ## Pinned baselines
 
+The table below records the previously accepted native evidence. The RF-02A candidate harness uses Core 1.4.0 fixtures at `8037759580f251714b3d0ddd9b5ed7058e161d3c` and the matching public wheel. Native target execution requires a separate run.
+
 ```text
 OrbitFabric Core
 b4e1185de4931ff125be699dfe09f63ab3746015
