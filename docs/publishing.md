@@ -4,7 +4,7 @@ Current published release: [`v0.2.1`](https://github.com/OrbitFabric/orbitfabric
 
 Release construction is a maintainer responsibility and is separate from normal adapter consumption.
 
-The current source and public GitHub Release are both `0.2.1`. Its wheel and Release Descriptor are already published and indexed in the canonical Adapter Catalog. The earlier `v0.1.0` and `v0.2.0` releases remain available with their original exact release identities.
+The RF-02A source candidate is `0.2.2rc1` and uses the public Core 1.4.0 wheel. Qualify it from the explicit local descriptor and wheel. The current public GitHub Release is `0.2.1`. Its wheel and Release Descriptor are already published and indexed in the canonical Adapter Catalog. The earlier `v0.1.0` and `v0.2.0` releases remain available with their original exact release identities.
 
 ## Release ownership
 

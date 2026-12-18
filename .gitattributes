@@ -1,0 +1,5 @@
+# Preserve the release payload across native Git checkouts.
+src/**/*.json text eol=lf
+src/**/*.py text eol=lf
+README.md text eol=lf
+LICENSE text eol=lf

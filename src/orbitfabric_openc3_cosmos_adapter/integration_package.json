@@ -6,7 +6,7 @@
   },
   "adapter": {
     "id": "orbitfabric-openc3-cosmos",
-    "version": "0.2.1"
+    "version": "0.2.2rc1"
   },
   "core_input_compatibility": {
     "input_set_versions": [

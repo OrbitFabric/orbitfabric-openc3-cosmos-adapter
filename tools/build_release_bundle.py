@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import tomllib
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,21 @@ def project_version(pyproject_path: Path) -> str:
     if not isinstance(version, str) or not version:
         raise ValueError("pyproject.toml must define a non-empty project.version")
     return version
+
+
+def verified_wheel_manifest(wheel: Path, manifest: Path) -> str:
+    member = "orbitfabric_openc3_cosmos_adapter/integration_package.json"
+    with zipfile.ZipFile(wheel) as archive:
+        raw = archive.read(member)
+        if raw != manifest.read_bytes():
+            raise ValueError("Wheel Integration Package differs from the source manifest")
+        package = member.rsplit("/", 1)[0]
+        for schema in json.loads(raw)["profile_schemas"]:
+            path = schema["path"]
+            actual = hashlib.sha256(archive.read(f"{package}/{path}")).hexdigest()
+            if actual != schema["sha256"]:
+                raise ValueError(f"Wheel schema digest mismatch for {path}: {actual}")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def build_release_descriptor(
@@ -59,7 +75,7 @@ def build_release_descriptor(
                 "size": wheel.stat().st_size,
             }
         ],
-        "integration_package": {"sha256": sha256_file(manifest)},
+        "integration_package": {"sha256": verified_wheel_manifest(wheel, manifest)},
     }
 
 
@@ -96,7 +112,9 @@ def build_project_lock(
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def parser() -> argparse.ArgumentParser:
@@ -169,6 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     sums.write_text(
         "\n".join(f"{digest}  {name}" for digest, name in entries) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"Release Descriptor: {descriptor_path}")
     if lock_path is not None:
