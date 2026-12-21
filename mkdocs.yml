@@ -47,6 +47,7 @@ nav:
       - Integration Contracts: integration-contracts.md
       - Testing and Conformance: testing-and-conformance.md
   - Releases:
+      - 0.2.2 (under review): releases/0.2.2.md
       - 0.2.1: releases/0.2.1.md
   - Maintainer / Publisher:
       - Publishing: publishing.md

@@ -1,5 +1,7 @@
 # OrbitFabric OpenC3 COSMOS Adapter
 
+**Under review:** [0.2.2 qualification and release notes](docs/releases/0.2.2.md). Use the exact descriptor and wheel from the review kit with public Core 1.4.0.
+
 **Current published release:** [`v0.2.1`](https://github.com/OrbitFabric/orbitfabric-openc3-cosmos-adapter/releases/tag/v0.2.1) (2026-09-25), indexed in the [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog). Current releases use `github.com/OrbitFabric`; historical FAROTECH release identities remain unchanged. Published product versions do not promote candidate Core-owned lifecycle or integration contracts.
 
 Canonical OrbitFabric adapter for projecting selected mission verification intent toward [OpenC3 COSMOS](https://github.com/OpenC3/cosmos).
