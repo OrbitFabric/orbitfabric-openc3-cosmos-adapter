@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (unreleased)
+
+- Ship the Profile schemas with their declared byte digests and validate the built wheel before generating the descriptor.
+- Install the same digest-pinned public Core 1.4.0 wheel in the managed adapter environment that produces the reference Integration Input Set.
+- Promote the independently accepted 0.2.2rc1 implementation with the stable package identity. See the [release notes](docs/releases/0.2.2.md).
+
 ## 0.2.1 - 2026-09-25
 
 ### Changed

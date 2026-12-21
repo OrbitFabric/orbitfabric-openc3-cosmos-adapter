@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "orbitfabric-openc3-cosmos-adapter"
-version = "0.2.2rc1"
+version = "0.2.2"
 description = "OrbitFabric adapter for OpenC3 COSMOS verification projection."
 readme = "README.md"
 requires-python = ">=3.11"
